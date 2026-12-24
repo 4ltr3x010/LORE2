@@ -31,6 +31,8 @@ jobs:
           gradle-version: '8.9'
       - name: Extract project
         run: unzip -q LORE-source.zip -d .
+      - name: Fix password input type
+        run: sed -i 's/textInputTypePassword()/textInputType()/g' LoreAndroid/app/src/main/java/com/lore/assistant/MainActivity.kt
       - name: Align Java and Kotlin bytecode targets
         run: |
           cat >> LoreAndroid/app/build.gradle <<'EOF'
