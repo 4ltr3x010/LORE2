@@ -31,6 +31,19 @@ jobs:
           gradle-version: '8.9'
       - name: Extract project
         run: unzip -q LORE-source.zip -d .
+      - name: Align Java and Kotlin bytecode targets
+        run: |
+          cat >> LoreAndroid/app/build.gradle <<'EOF'
+          android {
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+          }
+          tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+              kotlinOptions { jvmTarget = '17' }
+          }
+          EOF
       - name: Build debug APK
         run: gradle --no-daemon -p LoreAndroid assembleDebug
       - name: Upload APK
